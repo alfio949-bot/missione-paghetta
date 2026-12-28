@@ -518,3 +518,6 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && st
 
 setModo('accedi');
 avvia();
+
+/* aggiornamento leggero quando il pannello resta aperto */
+setInterval(() => { if (stato.famiglia && !document.hidden && $('#modale').hidden) ricarica(); }, 25000);
