@@ -1,0 +1,245 @@
+/* ============ Missione Paghetta · stile condiviso ============ */
+:root{
+  --gold:#FFC53D; --gold-deep:#E9A100; --gold-soft:#FFF4D6;
+  --blue:#2563EB; --blue-deep:#1D4ED8; --blue-soft:#E8EFFF;
+  --green:#10B981; --green-deep:#059669; --green-soft:#E6F8F1;
+  --red:#EF4444; --red-soft:#FEECEC;
+  --ink:#0F172A; --ink-2:#334155; --ink-3:#64748B; --ink-4:#94A3B8;
+  --line:#E6EAF2; --bg:#F5F7FB; --card:#FFFFFF;
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --shadow:0 14px 40px -26px rgba(15,23,42,.55);
+  --shadow-soft:0 1px 2px rgba(15,23,42,.06), 0 10px 24px -20px rgba(15,23,42,.4);
+  --font:"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%; overscroll-behavior-y:contain}
+body{
+  font-family:var(--font); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1.45;
+  min-height:100dvh; padding-bottom:calc(84px + var(--safe-b));
+}
+img,svg{max-width:100%}
+button{font-family:inherit}
+a{color:var(--blue); text-decoration:none}
+h1,h2,h3{margin:0; letter-spacing:-.02em}
+p{margin:0}
+.hidden{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- bottoni ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border:1px solid transparent; border-radius:14px; padding:13px 18px;
+  font-size:15px; font-weight:650; cursor:pointer; transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
+  background:#EEF2F8; color:var(--ink); -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.975)}
+.btn[disabled]{opacity:.5; cursor:not-allowed}
+.btn-block{width:100%}
+.btn-primary{background:var(--blue); color:#fff; box-shadow:0 10px 24px -14px rgba(37,99,235,.9)}
+.btn-green{background:var(--green); color:#fff; box-shadow:0 10px 24px -14px rgba(16,185,129,.9)}
+.btn-gold{background:var(--gold); color:#4A3200; box-shadow:0 10px 24px -14px rgba(255,197,61,.95)}
+.btn-ghost{background:transparent; border-color:var(--line); color:var(--ink-2)}
+.btn-danger{background:var(--red-soft); color:#B91C1C}
+.btn-sm{padding:9px 13px; font-size:13.5px; border-radius:11px}
+
+/* ---------- campi ---------- */
+.field{display:flex; flex-direction:column; gap:7px; margin-bottom:14px}
+.field label{font-size:13px; font-weight:600; color:var(--ink-2)}
+.field input,.field select{
+  width:100%; padding:13px 14px; font-size:16px; border-radius:13px;
+  border:1px solid var(--line); background:#fff; color:var(--ink); outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--blue); box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.field .hint{font-size:12px; color:var(--ink-4)}
+
+/* ---------- card ---------- */
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r-md); padding:16px; box-shadow:var(--shadow-soft)}
+.card + .card{margin-top:12px}
+.stack{display:flex; flex-direction:column; gap:12px}
+.row{display:flex; align-items:center; gap:12px}
+.row-between{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.muted{color:var(--ink-3); font-size:13.5px}
+.pill{display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px; font-size:12px; font-weight:650}
+.pill-blue{background:var(--blue-soft); color:var(--blue-deep)}
+.pill-green{background:var(--green-soft); color:var(--green-deep)}
+.pill-gold{background:var(--gold-soft); color:#8A6100}
+.pill-gray{background:#F1F5F9; color:var(--ink-3)}
+
+/* ---------- landing ---------- */
+.landing{
+  min-height:100dvh; display:flex; flex-direction:column; justify-content:center;
+  padding:28px 22px calc(28px + var(--safe-b));
+  background:radial-gradient(1200px 600px at 50% -10%, #1E3A8A 0%, #0B1220 55%, #080D18 100%);
+  color:#fff; text-align:center;
+}
+.logo-badge{
+  width:96px; height:96px; margin:0 auto 18px; border-radius:28px;
+  display:grid; place-items:center; font-size:46px;
+  background:linear-gradient(160deg,#FFD976,#F0A800);
+  box-shadow:0 20px 50px -18px rgba(255,197,61,.7), inset 0 -6px 18px rgba(0,0,0,.15);
+}
+.landing h1{font-size:34px; line-height:1.1; margin-bottom:10px}
+.landing .sub{color:#C7D2FE; font-size:15.5px; max-width:340px; margin:0 auto 30px}
+.scelte{display:flex; flex-direction:column; gap:14px; max-width:380px; margin:0 auto; width:100%}
+.scelta{
+  display:flex; align-items:center; gap:14px; text-align:left;
+  padding:18px; border-radius:20px; border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.07); color:#fff; cursor:pointer; backdrop-filter:blur(6px);
+  transition:transform .14s ease, background .2s ease;
+}
+.scelta:active{transform:scale(.98)}
+.scelta .ic{width:52px; height:52px; border-radius:16px; display:grid; place-items:center; font-size:25px; flex:0 0 auto}
+.scelta .t{font-size:16.5px; font-weight:700}
+.scelta .d{font-size:12.5px; color:#CBD5E1}
+.scelta.genitore{background:linear-gradient(120deg, rgba(37,99,235,.35), rgba(37,99,235,.12))}
+.scelta.genitore .ic{background:rgba(37,99,235,.35)}
+.scelta.bambino{background:linear-gradient(120deg, rgba(255,197,61,.3), rgba(16,185,129,.14))}
+.scelta.bambino .ic{background:rgba(255,197,61,.28)}
+.landing .foot{margin-top:26px; font-size:12px; color:#64748B}
+
+/* ---------- struttura pagine interne ---------- */
+.topbar{
+  position:sticky; top:0; z-index:20; background:rgba(245,247,251,.92); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line); padding:12px 18px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.topbar h1{font-size:17px}
+.topbar .brand{display:flex; align-items:center; gap:9px; font-weight:750; font-size:15px}
+.topbar .brand .mini{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;background:linear-gradient(160deg,#FFD976,#F0A800)}
+main{max-width:640px; margin:0 auto; padding:18px 16px 24px}
+.sezione-titolo{display:flex; align-items:baseline; justify-content:space-between; margin:22px 2px 10px}
+.sezione-titolo h2{font-size:15px; font-weight:750; color:var(--ink)}
+.sezione-titolo .conta{font-size:12.5px; color:var(--ink-4); font-weight:600}
+.vuoto{text-align:center; color:var(--ink-4); font-size:14px; padding:26px 14px; line-height:1.6}
+
+/* ---------- barra in basso ---------- */
+.tabbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:30;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  background:rgba(255,255,255,.96); backdrop-filter:blur(12px);
+  border-top:1px solid var(--line); padding:8px 6px calc(8px + var(--safe-b));
+}
+.tabbar button{
+  background:none; border:0; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:3px;
+  font-size:10.5px; font-weight:650; color:var(--ink-4); padding:6px 2px; border-radius:12px;
+}
+.tabbar button .ic{font-size:20px; line-height:1}
+.tabbar button.attivo{color:var(--blue)}
+.tabbar button.attivo .ic{transform:translateY(-1px)}
+
+/* ---------- area genitore: elementi ---------- */
+.missione{display:flex; align-items:center; gap:12px; padding:13px 14px; background:#fff; border:1px solid var(--line); border-radius:var(--r-md); box-shadow:var(--shadow-soft)}
+.missione .em{width:44px; height:44px; flex:0 0 auto; border-radius:13px; display:grid; place-items:center; font-size:22px; background:var(--gold-soft)}
+.missione .testo{flex:1; min-width:0}
+.missione .titolo{font-weight:650; font-size:14.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.missione .sotto{font-size:12px; color:var(--ink-4); margin-top:2px}
+.missione .monete{font-weight:750; font-size:13.5px; color:var(--gold-deep); white-space:nowrap}
+.azioni{display:flex; gap:8px; margin-top:10px}
+.azioni .btn{flex:1}
+.premio-card{display:flex; align-items:center; gap:12px; padding:13px 14px; background:#fff; border:1px solid var(--line); border-radius:var(--r-md); box-shadow:var(--shadow-soft)}
+.premio-card .em{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:var(--blue-soft)}
+.figlio-card{display:flex; align-items:center; gap:13px; padding:14px; background:#fff; border:1px solid var(--line); border-radius:var(--r-md); box-shadow:var(--shadow-soft)}
+.figlio-card .av{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--gold-soft)}
+.saldo{display:flex; align-items:center; gap:5px; font-weight:750; color:var(--gold-deep); font-size:14px}
+.chip-scelta{display:flex; flex-wrap:wrap; gap:7px}
+.chip-scelta button{
+  width:40px; height:40px; border-radius:11px; border:1px solid var(--line); background:#fff;
+  font-size:19px; cursor:pointer; display:grid; place-items:center;
+}
+.chip-scelta button.sel{border-color:var(--blue); box-shadow:0 0 0 3px rgba(37,99,235,.14); background:var(--blue-soft)}
+.modale{position:fixed; inset:0; z-index:60; display:grid; place-items:end center; background:rgba(15,23,42,.5); padding:0}
+.modale[hidden]{display:none}
+.modale .foglio{width:100%; max-width:640px; background:#fff; border-radius:22px 22px 0 0; padding:20px 18px calc(20px + var(--safe-b)); max-height:88dvh; overflow:auto}
+.modale .testata{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px}
+.modale h3{font-size:17px}
+.codice-famiglia{
+  font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:26px; letter-spacing:.28em;
+  font-weight:700; text-align:center; padding:14px; border-radius:14px; background:var(--gold-soft); color:#7A5600;
+}
+
+/* ---------- area bambino ---------- */
+body.bambino{
+  background:radial-gradient(1000px 520px at 50% -10%, #1E3A8A 0%, #0F172A 52%, #080D18 100%);
+  background-attachment:fixed; color:#F8FAFC; padding-bottom:calc(92px + var(--safe-b));
+}
+.b-head{position:sticky; top:0; z-index:20; padding:14px 16px 12px; background:rgba(8,13,24,.72); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,.08)}
+.b-head .riga{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.b-head .ciao{display:flex; align-items:center; gap:10px; min-width:0}
+.b-head .av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
+.b-head .nome{font-size:15px; font-weight:750; line-height:1.2}
+.b-head .ruolo{font-size:11.5px; color:#93A4C0}
+.esci{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); color:#E2E8F0; border-radius:11px; padding:8px 12px; font-size:12.5px; font-weight:650; cursor:pointer}
+.monete-box{
+  margin-top:13px; display:flex; align-items:center; justify-content:center; gap:10px;
+  padding:14px; border-radius:18px;
+  background:linear-gradient(135deg, rgba(255,197,61,.22), rgba(255,197,61,.06));
+  border:1px solid rgba(255,197,61,.35);
+}
+.monete-box .num{font-size:38px; font-weight:800; color:var(--gold); letter-spacing:-.03em; font-variant-numeric:tabular-nums; line-height:1}
+.monete-box .lbl{font-size:12px; color:#FDE68A; font-weight:650; letter-spacing:.04em; text-transform:uppercase}
+.b-tabs{display:flex; gap:8px; padding:14px 16px 0; max-width:640px; margin:0 auto}
+.b-tabs button{
+  flex:1; padding:11px; border-radius:13px; border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.06); color:#CBD5E1; font-size:13.5px; font-weight:700; cursor:pointer;
+}
+.b-tabs button.attivo{background:#fff; color:#0F172A; border-color:#fff}
+.b-main{max-width:640px; margin:0 auto; padding:16px}
+.b-card{
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:20px;
+  padding:15px; display:flex; align-items:center; gap:13px; backdrop-filter:blur(6px);
+}
+.b-card + .b-card{margin-top:11px}
+.b-card .em{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.1);flex:0 0 auto}
+.b-card .titolo{font-weight:700; font-size:15px; line-height:1.25}
+.b-card .sotto{font-size:12.5px; color:#93A4C0; margin-top:3px}
+.b-card .premio{font-weight:800; color:var(--gold); font-size:15px; white-space:nowrap}
+.b-card.fatto{border-color:rgba(16,185,129,.5); background:rgba(16,185,129,.13)}
+.b-card.attesa{border-color:rgba(255,197,61,.45); background:rgba(255,197,61,.1)}
+.b-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.b-premio{
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:20px;
+  padding:16px 13px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:8px;
+}
+.b-premio .em{font-size:36px}
+.b-premio .titolo{font-size:13.5px; font-weight:700; line-height:1.25; min-height:34px}
+.b-premio .costo{font-size:13px; font-weight:800; color:var(--gold)}
+.b-premio .btn{width:100%; margin-top:2px}
+.b-premio.bloccato{opacity:.55}
+.b-nav{
+  position:fixed; left:0; right:0; bottom:0; z-index:30; display:grid; grid-template-columns:1fr 1fr;
+  background:rgba(8,13,24,.94); backdrop-filter:blur(14px); border-top:1px solid rgba(255,255,255,.1);
+  padding:9px 12px calc(9px + var(--safe-b)); gap:10px; max-width:640px; margin:0 auto;
+}
+.b-nav button{
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); color:#CBD5E1;
+  border-radius:14px; padding:11px 6px; font-size:12.5px; font-weight:700; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+}
+.b-nav button .ic{font-size:19px}
+.b-nav button.attivo{background:#fff; color:#0F172A; border-color:#fff}
+
+/* ---------- toast e festa ---------- */
+.toast{
+  position:fixed; left:50%; bottom:calc(104px + var(--safe-b)); transform:translate(-50%, 18px);
+  background:#0F172A; color:#fff; padding:12px 18px; border-radius:14px; font-size:13.5px; font-weight:600;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.7); opacity:0; pointer-events:none; transition:opacity .22s, transform .22s; z-index:80; max-width:88vw; text-align:center;
+}
+.toast.visibile{opacity:1; transform:translate(-50%,0)}
+.toast[data-tipo="errore"]{background:#B91C1C}
+.toast[data-tipo="ok"]{background:#065F46}
+.festa{position:fixed; inset:0; pointer-events:none; z-index:90; overflow:hidden}
+.festa span{position:absolute; top:-30px; animation:caduta 1.9s ease-in forwards}
+@keyframes caduta{to{transform:translateY(105vh) rotate(320deg); opacity:0}}
+
+/* ---------- setup ---------- */
+.setup{max-width:520px; margin:0 auto; padding:26px 18px}
+.setup h1{font-size:22px; margin-bottom:6px}
+.setup ol{padding-left:18px; color:var(--ink-2); font-size:14px; line-height:1.7}
+.setup code{background:#EEF2F8; padding:2px 6px; border-radius:6px; font-size:12.5px}
+
+@media (min-width:560px){
+  .b-grid{grid-template-columns:repeat(3,1fr)}
+}
