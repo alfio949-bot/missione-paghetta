@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Paghetta">
+<meta name="description" content="Missioni, compiti e paghetta dei bambini gestiti con il sorriso.">
+<title>Missione Paghetta</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body class="landing-body">
+<main class="landing">
+  <div class="logo-badge">🪙</div>
+  <h1>Missione Paghetta</h1>
+  <p class="sub">Le faccende diventano missioni, le monete diventano premi.<br>Mamma e papà approvano, i bambini si divertono.</p>
+
+  <div class="scelte">
+    <button class="scelta genitore" id="vai-genitore" type="button">
+      <span class="ic">👨‍👩‍👧</span>
+      <span>
+        <span class="t">Area Genitore</span>
+        <span class="d">Crea missioni, premi e approva i lavori fatti</span>
+      </span>
+    </button>
+    <button class="scelta bambino" id="vai-bambino" type="button">
+      <span class="ic">🎮</span>
+      <span>
+        <span class="t">Area Giocatore</span>
+        <span class="d">Entra con il PIN e conquista le tue monete</span>
+      </span>
+    </button>
+  </div>
+
+  <p class="foot" id="continua"></p>
+  <p class="foot">Aggiungi l'app alla schermata Home per aprirla come una vera app.</p>
+</main>
+
+<script src="./config.js"></script>
+<script type="module">
+import { registraSW } from './shared.js';
+registraSW();
+
+const continua = document.getElementById('continua');
+try {
+  const salvato = JSON.parse(localStorage.getItem('paghetta_bambino') || 'null');
+  if (salvato && salvato.nickname) {
+    continua.innerHTML = 'Ciao di nuovo, ' + salvato.avatar_emoji + ' <strong>' + salvato.nickname +
+      '</strong> · <a href="./child.html">riprendi la partita</a>';
+  }
+} catch (e) {}
+
+document.getElementById('vai-genitore').addEventListener('click', () => { location.href = './parent.html'; });
+document.getElementById('vai-bambino').addEventListener('click', () => { location.href = './child.html'; });
+</script>
+</body>
+</html>
