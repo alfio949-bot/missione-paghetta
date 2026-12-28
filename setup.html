@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F7FB">
+<title>Configurazione · Missione Paghetta</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="mini">🪙</span> Configurazione</div></header>
+<div class="setup">
+  <h1>Collega il tuo progetto Supabase</h1>
+  <p class="muted" style="margin:8px 0 16px">Serve una volta sola, su questo dispositivo.</p>
+
+  <div class="card">
+    <ol>
+      <li>Crea un progetto su <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a>.</li>
+      <li>Apri <strong>SQL Editor</strong>, incolla il file <code>supabase/schema.sql</code> e premi RUN.</li>
+      <li>Vai in <strong>Project Settings → API</strong> e copia <em>Project URL</em> e <em>anon public key</em>.</li>
+      <li>Incollale qui sotto.</li>
+    </ol>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="field">
+      <label for="url">Project URL</label>
+      <input id="url" type="url" inputmode="url" placeholder="https://xxxxxxxx.supabase.co" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="key">Chiave anon public</label>
+      <input id="key" type="text" placeholder="eyJhbGciOi..." autocomplete="off" spellcheck="false">
+      <span class="hint">È una chiave pubblica: serve solo al browser per parlare con il tuo database.</span>
+    </div>
+    <button class="btn btn-primary btn-block" id="salva" type="button">Salva e inizia</button>
+  </div>
+  <p class="muted" style="margin-top:14px">In alternativa puoi scrivere i due valori dentro <code>config.js</code>.</p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+document.getElementById('salva').addEventListener('click', function () {
+  var url = document.getElementById('url').value.trim().replace(/\/+$/, '');
+  var key = document.getElementById('key').value.trim();
+  var box = document.getElementById('toast');
+  if (!/^https?:\/\//.test(url) || key.length < 20) {
+    box.textContent = 'Controlla URL e chiave: sembrano incompleti.';
+    box.dataset.tipo = 'errore';
+    box.classList.add('visibile');
+    setTimeout(function () { box.classList.remove('visibile'); }, 3200);
+    return;
+  }
+  localStorage.setItem('paghetta_config', JSON.stringify({ SUPABASE_URL: url, SUPABASE_ANON_KEY: key }));
+  location.href = './index.html';
+});
+</script>
+</body>
+</html>
