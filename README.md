@@ -11,6 +11,17 @@ Genitore su Supabase Auth, bambino senza email con codice famiglia + PIN a 4 cif
 4. Apri l'app: se non è configurata ti porta su `setup.html`, incolla i due valori e salva
    (in alternativa scrivili dentro `config.js`).
 
+## 1b. Se usi un progetto Supabase già esistente
+
+Il piano gratuito consente 2 progetti attivi. Per non toccare gli altri, Missione Paghetta
+può vivere in uno **schema dedicato** chiamato `paghetta` dentro un progetto esistente:
+
+1. Incolla `supabase/schema-paghetta.sql` nell'SQL Editor e premi RUN (crea schema, tabelle,
+   policy, funzioni e permessi).
+2. Il client è già configurato con `db: { schema: 'paghetta' }` in `shared.js`.
+3. Lo schema deve risultare esposto nelle API: Settings → API → Exposed schemas deve contenere
+   `paghetta` oltre a `public`.
+
 ## 2. Come si usa
 
 - **Area Genitore**: registrati con email e password. Alla prima registrazione viene creata la
