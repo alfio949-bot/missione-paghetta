@@ -1,4 +1,4 @@
-const CACHE = 'paghetta-v2';
+const CACHE = 'paghetta-v3';
 const ASSETS = [
   './', './index.html', './setup.html', './parent.html', './child.html',
   './styles.css', './shared.js', './parent.js', './child.js', './config.js',
