@@ -1,4 +1,4 @@
-const CACHE = 'paghetta-v1';
+const CACHE = 'paghetta-v2';
 const ASSETS = [
   './', './index.html', './setup.html', './parent.html', './child.html',
   './styles.css', './shared.js', './parent.js', './child.js', './config.js',
@@ -21,6 +21,11 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  /* la configurazione si aggiorna sempre dalla rete */
+  if (url.pathname.endsWith('/config.js')) {
+    e.respondWith(fetch(req).catch(() => caches.match(req)));
+    return;
+  }
   e.respondWith(
     caches.match(req).then((hit) => {
       const rete = fetch(req).then((res) => {
