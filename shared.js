@@ -11,7 +11,7 @@ export function leggiConfig() {
 
 export const cfg = leggiConfig();
 export const sb = cfg.pronta
-  ? createClient(cfg.url, cfg.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
+  ? createClient(cfg.url, cfg.key, { db: { schema: 'paghetta' }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
   : null;
 
 export const $ = (sel) => document.querySelector(sel);
